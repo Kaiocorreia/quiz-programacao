@@ -385,6 +385,20 @@ botaoComecar.addEventListener("click", comecarJogo);
 botaoProxima.addEventListener("click", irParaProximaPergunta);
 botaoReiniciar.addEventListener("click", comecarJogo);
 
+// Teclas 1 a 4 escolhem a alternativa correspondente durante a partida
+document.addEventListener("keydown", function (evento) {
+  const partidaNaTela = !telaJogo.classList.contains("oculta");
+  if (!partidaNaTela || estado.respondida || evento.repeat) {
+    return;
+  }
+
+  const numero = Number(evento.key);
+  const botoes = listaAlternativas.querySelectorAll(".alternativa");
+  if (numero >= 1 && numero <= botoes.length) {
+    responder(botoes[numero - 1].dataset.alternativa);
+  }
+});
+
 // Um único ouvinte na lista atende os cliques em todas as alternativas
 listaAlternativas.addEventListener("click", function (evento) {
   const botao = evento.target.closest(".alternativa");
