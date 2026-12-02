@@ -137,6 +137,11 @@ const listaAlternativas = document.querySelector("#lista-alternativas");
 const textoFeedback = document.querySelector("#feedback");
 const botaoProxima = document.querySelector("#botao-proxima");
 
+const textoMensagemFinal = document.querySelector("#mensagem-final");
+const textoPontosFinais = document.querySelector("#pontos-finais");
+const textoAcertosFinais = document.querySelector("#acertos-finais");
+const listaRevisao = document.querySelector("#lista-revisao");
+
 // ---------- Funções auxiliares ----------
 
 // Devolve uma cópia embaralhada do array (algoritmo de Fisher-Yates)
@@ -266,6 +271,58 @@ function irParaProximaPergunta() {
   estado.indiceAtual++;
   if (estado.indiceAtual < TOTAL_DE_PERGUNTAS) {
     mostrarPergunta();
+  } else {
+    terminarJogo();
+  }
+}
+
+// ---------- Fim de jogo ----------
+
+function terminarJogo() {
+  textoMensagemFinal.textContent = escolherMensagemFinal(estado.acertos);
+  textoPontosFinais.textContent = estado.pontos;
+  textoAcertosFinais.textContent = `${estado.acertos} de ${TOTAL_DE_PERGUNTAS}`;
+  montarRevisao();
+  mostrarTela(telaFim);
+}
+
+// Escolhe a mensagem de acordo com o número de acertos
+function escolherMensagemFinal(acertos) {
+  if (acertos === TOTAL_DE_PERGUNTAS) {
+    return "Gabaritou! Você acertou todas as perguntas.";
+  } else if (acertos >= 7) {
+    return "Muito bem! Você manda bem em programação.";
+  } else if (acertos >= 4) {
+    return "Bom começo! Veja a revisão e tente de novo.";
+  } else {
+    return "Não desanime: leia as explicações abaixo e jogue outra vez.";
+  }
+}
+
+// Cria um item na lista de revisão para cada pergunta respondida
+function montarRevisao() {
+  listaRevisao.innerHTML = "";
+  for (const resposta of estado.respostas) {
+    const item = document.createElement("li");
+    const enunciado = document.createElement("p");
+    const suaResposta = document.createElement("p");
+    const explicacao = document.createElement("p");
+
+    item.classList.add(resposta.acertou ? "revisao-certa" : "revisao-errada");
+    enunciado.className = "revisao-enunciado";
+    enunciado.textContent = resposta.pergunta.enunciado;
+
+    if (resposta.acertou) {
+      suaResposta.textContent = `Você acertou: ${resposta.pergunta.correta}`;
+    } else {
+      suaResposta.textContent = `Sua resposta: ${resposta.escolhida} · Certa: ${resposta.pergunta.correta}`;
+    }
+
+    explicacao.className = "revisao-explicacao";
+    explicacao.textContent = resposta.pergunta.explicacao;
+
+    item.append(enunciado, suaResposta, explicacao);
+    listaRevisao.append(item);
   }
 }
 

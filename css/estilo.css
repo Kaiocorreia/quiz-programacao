@@ -275,3 +275,76 @@ button:focus-visible {
 .feedback-errado {
   color: var(--cor-errado);
 }
+
+/* ---------- Fim de jogo ---------- */
+
+.mensagem-final {
+  font-size: 1.25rem;
+}
+
+.placar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-5);
+}
+
+.placar div {
+  flex: 1 1 10rem;
+  padding: var(--esp-3);
+  border-radius: var(--raio);
+  background-color: var(--cor-escura);
+  color: var(--cor-sobre-escura);
+}
+
+.placar dt {
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-destaque-sobre-escura);
+}
+
+.placar dd {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.revisao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-4);
+  padding: 0;
+  list-style: none;
+}
+
+.revisao li {
+  padding: var(--esp-3);
+  border-left: 4px solid var(--cor-borda);
+  border-radius: 0.25rem;
+  background-color: var(--cor-fundo);
+  font-size: 0.9375rem;
+}
+
+.revisao p {
+  margin: 0 0 var(--esp-1);
+}
+
+.revisao li.revisao-certa {
+  border-left-color: var(--cor-certo);
+}
+
+.revisao li.revisao-errada {
+  border-left-color: var(--cor-errado);
+}
+
+.revisao-enunciado {
+  font-weight: 600;
+}
+
+.revisao-explicacao {
+  color: var(--cor-texto-suave);
+}
