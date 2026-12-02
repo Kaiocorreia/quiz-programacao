@@ -141,6 +141,7 @@ const textoMensagemFinal = document.querySelector("#mensagem-final");
 const textoPontosFinais = document.querySelector("#pontos-finais");
 const textoAcertosFinais = document.querySelector("#acertos-finais");
 const listaRevisao = document.querySelector("#lista-revisao");
+const botaoReiniciar = document.querySelector("#botao-reiniciar");
 
 // ---------- Funções auxiliares ----------
 
@@ -174,12 +175,19 @@ function mostrarTela(telaVisivel) {
 
 // ---------- Partida ----------
 
-function comecarJogo() {
+// Volta o estado ao ponto de partida, sem recarregar a página
+function zerarEstado() {
   estado.perguntas = sortearPerguntas();
   estado.indiceAtual = 0;
   estado.pontos = 0;
   estado.acertos = 0;
+  estado.respondida = false;
   estado.respostas = [];
+}
+
+// Usada tanto pelo botão "Começar" quanto pelo "Jogar de novo"
+function comecarJogo() {
+  zerarEstado();
 
   textoTotalPerguntas.textContent = TOTAL_DE_PERGUNTAS;
   barraProgresso.max = TOTAL_DE_PERGUNTAS;
@@ -330,6 +338,7 @@ function montarRevisao() {
 
 botaoComecar.addEventListener("click", comecarJogo);
 botaoProxima.addEventListener("click", irParaProximaPergunta);
+botaoReiniciar.addEventListener("click", comecarJogo);
 
 // Um único ouvinte na lista atende os cliques em todas as alternativas
 listaAlternativas.addEventListener("click", function (evento) {
