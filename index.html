@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quiz de Programação: um jogo de perguntas e respostas sobre programação feito com JavaScript puro.">
+  <title>Quiz de Programação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+
+  <header class="topo">
+    <p class="rotulo">Trabalho C3 · JavaScript</p>
+    <h1>Quiz de Programação</h1>
+  </header>
+
+  <main class="palco">
+
+    <!-- Tela 1: início e instruções -->
+    <section id="tela-inicio" class="tela">
+      <h2>Como jogar</h2>
+      <ol class="instrucoes">
+        <li>Responda a <strong>10 perguntas</strong> sobre programação, sorteadas a cada partida.</li>
+        <li>Cada pergunta tem <strong>4 alternativas</strong> e só uma está certa.</li>
+        <li>Clique ou toque na alternativa, ou use as teclas <kbd>1</kbd> a <kbd>4</kbd>.</li>
+        <li>Você tem <strong>15 segundos</strong> por pergunta. Se o tempo acabar, conta como erro.</li>
+        <li>Cada acerto vale <strong>100 pontos</strong>, mais <strong>10 pontos</strong> por segundo que sobrou.</li>
+      </ol>
+      <button id="botao-comecar" class="botao" type="button">Começar</button>
+    </section>
+
+    <!-- Tela 2: partida -->
+    <section id="tela-jogo" class="tela oculta">
+      <h2 class="visualmente-oculto">Partida</h2>
+    </section>
+
+    <!-- Tela 3: fim de jogo -->
+    <section id="tela-fim" class="tela oculta">
+      <h2>Fim de jogo</h2>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p><small>Feito com HTML, CSS e JavaScript puro, sem bibliotecas.</small></p>
+  </footer>
+
+  <script src="js/jogo.js"></script>
+</body>
+
+</html>
