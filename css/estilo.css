@@ -372,3 +372,37 @@ button:focus-visible {
   color: var(--cor-destaque-escuro);
   font-weight: 600;
 }
+
+/* ---------- Responsividade ---------- */
+
+@media (max-width: 600px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .topo {
+    padding: var(--esp-4) var(--esp-3);
+  }
+
+  .palco {
+    padding: var(--esp-3);
+  }
+
+  .tela {
+    padding: var(--esp-4) var(--esp-3);
+  }
+
+  .painel {
+    flex-wrap: wrap;
+    gap: var(--esp-1) var(--esp-3);
+    font-size: 0.8125rem;
+  }
+
+  .enunciado {
+    font-size: 1.1875rem;
+  }
+
+  .botao {
+    width: 100%;
+  }
+}
