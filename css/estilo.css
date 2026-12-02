@@ -15,6 +15,10 @@
   --cor-sobre-escura: #f6f4ef;
   --cor-destaque-sobre-escura: #5eead4;
   --cor-foco: #c2410c;
+  --cor-certo: #15803d;
+  --cor-certo-claro: #dcfce7;
+  --cor-errado: #b91c1c;
+  --cor-errado-claro: #fee2e2;
 
   --fonte-titulo: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --fonte-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
@@ -235,4 +239,39 @@ button:focus-visible {
   border: 1px solid var(--cor-borda);
   font-family: var(--fonte-mono);
   font-size: 0.875rem;
+}
+
+/* ---------- Resultado de cada resposta ---------- */
+
+.alternativa:disabled {
+  cursor: default;
+}
+
+.alternativa:disabled:hover {
+  border-color: var(--cor-borda);
+}
+
+.alternativa.certa,
+.alternativa.certa:hover {
+  border-color: var(--cor-certo);
+  background-color: var(--cor-certo-claro);
+}
+
+.alternativa.errada,
+.alternativa.errada:hover {
+  border-color: var(--cor-errado);
+  background-color: var(--cor-errado-claro);
+}
+
+.feedback {
+  min-height: 1.6em;
+  font-weight: 600;
+}
+
+.feedback-certo {
+  color: var(--cor-certo);
+}
+
+.feedback-errado {
+  color: var(--cor-errado);
 }

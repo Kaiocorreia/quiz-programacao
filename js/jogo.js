@@ -107,14 +107,18 @@ const bancoDePerguntas = [
 // ---------- Configurações ----------
 
 const TOTAL_DE_PERGUNTAS = 10;
+const PONTOS_POR_ACERTO = 100;
 
 // ---------- Estado da partida ----------
 // Tudo o que muda durante o jogo fica guardado neste objeto.
 
 const estado = {
-  perguntas: [],    // as perguntas sorteadas para esta partida
-  indiceAtual: 0,   // posição da pergunta que está na tela
-  pontos: 0
+  perguntas: [],      // as perguntas sorteadas para esta partida
+  indiceAtual: 0,     // posição da pergunta que está na tela
+  pontos: 0,
+  acertos: 0,
+  respondida: false,  // impede responder a mesma pergunta duas vezes
+  respostas: []       // o que o jogador marcou em cada pergunta (usado na revisão)
 };
 
 // ---------- Elementos da página ----------
@@ -130,6 +134,8 @@ const textoPontos = document.querySelector("#pontos");
 const barraProgresso = document.querySelector("#barra-progresso");
 const textoEnunciado = document.querySelector("#enunciado");
 const listaAlternativas = document.querySelector("#lista-alternativas");
+const textoFeedback = document.querySelector("#feedback");
+const botaoProxima = document.querySelector("#botao-proxima");
 
 // ---------- Funções auxiliares ----------
 
@@ -167,6 +173,8 @@ function comecarJogo() {
   estado.perguntas = sortearPerguntas();
   estado.indiceAtual = 0;
   estado.pontos = 0;
+  estado.acertos = 0;
+  estado.respostas = [];
 
   textoTotalPerguntas.textContent = TOTAL_DE_PERGUNTAS;
   barraProgresso.max = TOTAL_DE_PERGUNTAS;
@@ -184,6 +192,10 @@ function mostrarPergunta() {
   barraProgresso.value = estado.indiceAtual;
   barraProgresso.textContent = `${estado.indiceAtual} de ${TOTAL_DE_PERGUNTAS}`;
   textoEnunciado.textContent = pergunta.enunciado;
+  textoFeedback.textContent = "";
+  textoFeedback.classList.remove("feedback-certo", "feedback-errado");
+  botaoProxima.classList.add("oculta");
+  estado.respondida = false;
 
   listaAlternativas.innerHTML = "";
   pergunta.alternativas.forEach(function (alternativa, posicao) {
@@ -204,6 +216,68 @@ function mostrarPergunta() {
   });
 }
 
+// Confere a alternativa escolhida, soma os pontos e mostra o resultado
+function responder(alternativaEscolhida) {
+  if (estado.respondida) {
+    return;
+  }
+  estado.respondida = true;
+
+  const pergunta = estado.perguntas[estado.indiceAtual];
+  const acertou = alternativaEscolhida === pergunta.correta;
+
+  if (acertou) {
+    estado.acertos++;
+    estado.pontos += PONTOS_POR_ACERTO;
+    textoFeedback.textContent = `Certo! +${PONTOS_POR_ACERTO} pontos.`;
+    textoFeedback.classList.add("feedback-certo");
+  } else {
+    textoFeedback.textContent = `Errado. A resposta certa é: ${pergunta.correta}`;
+    textoFeedback.classList.add("feedback-errado");
+  }
+
+  estado.respostas.push({
+    pergunta: pergunta,
+    escolhida: alternativaEscolhida,
+    acertou: acertou
+  });
+
+  textoPontos.textContent = estado.pontos;
+  marcarAlternativas(pergunta.correta, alternativaEscolhida);
+  botaoProxima.classList.remove("oculta");
+  botaoProxima.focus();
+}
+
+// Pinta de verde a alternativa certa e de vermelho a escolhida, se estiver errada
+function marcarAlternativas(correta, escolhida) {
+  const botoes = listaAlternativas.querySelectorAll(".alternativa");
+  for (const botao of botoes) {
+    const texto = botao.dataset.alternativa;
+    botao.disabled = true;
+    if (texto === correta) {
+      botao.classList.add("certa");
+    } else if (texto === escolhida) {
+      botao.classList.add("errada");
+    }
+  }
+}
+
+function irParaProximaPergunta() {
+  estado.indiceAtual++;
+  if (estado.indiceAtual < TOTAL_DE_PERGUNTAS) {
+    mostrarPergunta();
+  }
+}
+
 // ---------- Eventos ----------
 
 botaoComecar.addEventListener("click", comecarJogo);
+botaoProxima.addEventListener("click", irParaProximaPergunta);
+
+// Um único ouvinte na lista atende os cliques em todas as alternativas
+listaAlternativas.addEventListener("click", function (evento) {
+  const botao = evento.target.closest(".alternativa");
+  if (botao) {
+    responder(botao.dataset.alternativa);
+  }
+});
