@@ -3,7 +3,9 @@
 Jogo de perguntas e respostas sobre programação, feito com HTML, CSS e JavaScript puro, sem bibliotecas.
 Trabalho C3 da disciplina de Desenvolvimento Web — FAESA Centro Universitário.
 
-**Jogue aqui:** https://kaiocorreia.github.io/quiz-programacao/
+**Jogue aqui:** https://kaiocorreia.github.io/portfolio/quiz/
+
+O jogo é publicado pelo GitHub Pages do repositório do portfólio, na pasta `quiz/`. Este repositório guarda o código-fonte.
 
 ## Como jogar
 
