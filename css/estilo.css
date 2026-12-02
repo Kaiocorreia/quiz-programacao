@@ -348,3 +348,10 @@ button:focus-visible {
 .revisao-explicacao {
   color: var(--cor-texto-suave);
 }
+
+/* ---------- Temporizador ---------- */
+
+.tempo-acabando {
+  color: var(--cor-errado);
+  font-weight: 600;
+}

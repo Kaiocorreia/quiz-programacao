@@ -108,6 +108,9 @@ const bancoDePerguntas = [
 
 const TOTAL_DE_PERGUNTAS = 10;
 const PONTOS_POR_ACERTO = 100;
+const SEGUNDOS_POR_PERGUNTA = 15;
+const BONUS_POR_SEGUNDO = 10;
+const SEGUNDOS_DE_ALERTA = 5;  // abaixo disso o tempo fica vermelho
 
 // ---------- Estado da partida ----------
 // Tudo o que muda durante o jogo fica guardado neste objeto.
@@ -118,7 +121,9 @@ const estado = {
   pontos: 0,
   acertos: 0,
   respondida: false,  // impede responder a mesma pergunta duas vezes
-  respostas: []       // o que o jogador marcou em cada pergunta (usado na revisão)
+  respostas: [],      // o que o jogador marcou em cada pergunta (usado na revisão)
+  tempoRestante: SEGUNDOS_POR_PERGUNTA,
+  idTemporizador: null
 };
 
 // ---------- Elementos da página ----------
@@ -131,6 +136,8 @@ const botaoComecar = document.querySelector("#botao-comecar");
 const textoNumeroPergunta = document.querySelector("#numero-pergunta");
 const textoTotalPerguntas = document.querySelector("#total-perguntas");
 const textoPontos = document.querySelector("#pontos");
+const textoTempo = document.querySelector("#tempo");
+const caixaTempo = document.querySelector("#caixa-tempo");
 const barraProgresso = document.querySelector("#barra-progresso");
 const textoEnunciado = document.querySelector("#enunciado");
 const listaAlternativas = document.querySelector("#lista-alternativas");
@@ -173,10 +180,38 @@ function mostrarTela(telaVisivel) {
   }
 }
 
+// ---------- Temporizador ----------
+
+function iniciarTemporizador() {
+  pararTemporizador();
+  estado.tempoRestante = SEGUNDOS_POR_PERGUNTA;
+  atualizarTempoNaTela();
+  estado.idTemporizador = setInterval(contarUmSegundo, 1000);
+}
+
+function pararTemporizador() {
+  clearInterval(estado.idTemporizador);
+  estado.idTemporizador = null;
+}
+
+function contarUmSegundo() {
+  estado.tempoRestante--;
+  atualizarTempoNaTela();
+  if (estado.tempoRestante <= 0) {
+    responder(null);  // null significa que o tempo acabou sem resposta
+  }
+}
+
+function atualizarTempoNaTela() {
+  textoTempo.textContent = estado.tempoRestante;
+  caixaTempo.classList.toggle("tempo-acabando", estado.tempoRestante <= SEGUNDOS_DE_ALERTA);
+}
+
 // ---------- Partida ----------
 
 // Volta o estado ao ponto de partida, sem recarregar a página
 function zerarEstado() {
+  pararTemporizador();
   estado.perguntas = sortearPerguntas();
   estado.indiceAtual = 0;
   estado.pontos = 0;
@@ -227,6 +262,8 @@ function mostrarPergunta() {
     item.append(botao);
     listaAlternativas.append(item);
   });
+
+  iniciarTemporizador();
 }
 
 // Confere a alternativa escolhida, soma os pontos e mostra o resultado
@@ -235,15 +272,21 @@ function responder(alternativaEscolhida) {
     return;
   }
   estado.respondida = true;
+  pararTemporizador();
 
   const pergunta = estado.perguntas[estado.indiceAtual];
   const acertou = alternativaEscolhida === pergunta.correta;
 
   if (acertou) {
+    const bonus = estado.tempoRestante * BONUS_POR_SEGUNDO;
+    const ganho = PONTOS_POR_ACERTO + bonus;
     estado.acertos++;
-    estado.pontos += PONTOS_POR_ACERTO;
-    textoFeedback.textContent = `Certo! +${PONTOS_POR_ACERTO} pontos.`;
+    estado.pontos += ganho;
+    textoFeedback.textContent = `Certo! +${ganho} pontos (${bonus} de bônus pelo tempo).`;
     textoFeedback.classList.add("feedback-certo");
+  } else if (alternativaEscolhida === null) {
+    textoFeedback.textContent = `Tempo esgotado! A resposta certa é: ${pergunta.correta}`;
+    textoFeedback.classList.add("feedback-errado");
   } else {
     textoFeedback.textContent = `Errado. A resposta certa é: ${pergunta.correta}`;
     textoFeedback.classList.add("feedback-errado");
@@ -322,6 +365,8 @@ function montarRevisao() {
 
     if (resposta.acertou) {
       suaResposta.textContent = `Você acertou: ${resposta.pergunta.correta}`;
+    } else if (resposta.escolhida === null) {
+      suaResposta.textContent = `Tempo esgotado · Certa: ${resposta.pergunta.correta}`;
     } else {
       suaResposta.textContent = `Sua resposta: ${resposta.escolhida} · Certa: ${resposta.pergunta.correta}`;
     }
