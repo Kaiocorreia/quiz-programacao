@@ -111,6 +111,7 @@ const PONTOS_POR_ACERTO = 100;
 const SEGUNDOS_POR_PERGUNTA = 15;
 const BONUS_POR_SEGUNDO = 10;
 const SEGUNDOS_DE_ALERTA = 5;  // abaixo disso o tempo fica vermelho
+const CHAVE_DO_RECORDE = "quizProgramacaoRecorde";
 
 // ---------- Estado da partida ----------
 // Tudo o que muda durante o jogo fica guardado neste objeto.
@@ -149,6 +150,9 @@ const textoPontosFinais = document.querySelector("#pontos-finais");
 const textoAcertosFinais = document.querySelector("#acertos-finais");
 const listaRevisao = document.querySelector("#lista-revisao");
 const botaoReiniciar = document.querySelector("#botao-reiniciar");
+const textoRecordeInicio = document.querySelector("#recorde-inicio");
+const textoRecordeFinal = document.querySelector("#recorde-final");
+const textoNovoRecorde = document.createElement("p");
 
 // ---------- Funções auxiliares ----------
 
@@ -177,6 +181,25 @@ function mostrarTela(telaVisivel) {
   const telas = [telaInicio, telaJogo, telaFim];
   for (const tela of telas) {
     tela.classList.toggle("oculta", tela !== telaVisivel);
+  }
+}
+
+// ---------- Recorde (salvo no navegador com localStorage) ----------
+// O try/catch evita erro no console quando o navegador bloqueia o armazenamento.
+
+function lerRecorde() {
+  try {
+    return Number(localStorage.getItem(CHAVE_DO_RECORDE)) || 0;
+  } catch (erro) {
+    return 0;
+  }
+}
+
+function salvarRecorde(pontos) {
+  try {
+    localStorage.setItem(CHAVE_DO_RECORDE, pontos);
+  } catch (erro) {
+    // Sem armazenamento disponível: o recorde só vale até fechar a página
   }
 }
 
@@ -330,9 +353,27 @@ function irParaProximaPergunta() {
 // ---------- Fim de jogo ----------
 
 function terminarJogo() {
+  const recordeAnterior = lerRecorde();
+  const bateuRecorde = estado.pontos > recordeAnterior;
+  if (bateuRecorde) {
+    salvarRecorde(estado.pontos);
+  }
+
   textoMensagemFinal.textContent = escolherMensagemFinal(estado.acertos);
   textoPontosFinais.textContent = estado.pontos;
   textoAcertosFinais.textContent = `${estado.acertos} de ${TOTAL_DE_PERGUNTAS}`;
+  textoRecordeFinal.textContent = Math.max(estado.pontos, recordeAnterior);
+  textoRecordeInicio.textContent = Math.max(estado.pontos, recordeAnterior);
+
+  // Aviso de novo recorde: criado pelo JavaScript e colocado logo após a mensagem
+  textoNovoRecorde.className = "novo-recorde";
+  textoNovoRecorde.textContent = "Novo recorde!";
+  if (bateuRecorde) {
+    textoMensagemFinal.after(textoNovoRecorde);
+  } else {
+    textoNovoRecorde.remove();
+  }
+
   montarRevisao();
   mostrarTela(telaFim);
 }
@@ -380,6 +421,8 @@ function montarRevisao() {
 }
 
 // ---------- Eventos ----------
+
+textoRecordeInicio.textContent = lerRecorde();
 
 botaoComecar.addEventListener("click", comecarJogo);
 botaoProxima.addEventListener("click", irParaProximaPergunta);
