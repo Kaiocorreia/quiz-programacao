@@ -38,6 +38,15 @@
     <!-- Tela 2: partida -->
     <section id="tela-jogo" class="tela oculta">
       <h2 class="visualmente-oculto">Partida</h2>
+
+      <div class="painel">
+        <p>Pergunta <span id="numero-pergunta">1</span> de <span id="total-perguntas">10</span></p>
+        <p>Pontos: <span id="pontos">0</span></p>
+      </div>
+      <progress id="barra-progresso" class="barra-progresso" value="0" max="10">0 de 10</progress>
+
+      <h3 id="enunciado" class="enunciado">Pergunta</h3>
+      <ul id="lista-alternativas" class="alternativas"></ul>
     </section>
 
     <!-- Tela 3: fim de jogo -->

@@ -104,12 +104,52 @@ const bancoDePerguntas = [
   }
 ];
 
+// ---------- Configurações ----------
+
+const TOTAL_DE_PERGUNTAS = 10;
+
+// ---------- Estado da partida ----------
+// Tudo o que muda durante o jogo fica guardado neste objeto.
+
+const estado = {
+  perguntas: [],    // as perguntas sorteadas para esta partida
+  indiceAtual: 0,   // posição da pergunta que está na tela
+  pontos: 0
+};
+
 // ---------- Elementos da página ----------
 
 const telaInicio = document.querySelector("#tela-inicio");
 const telaJogo = document.querySelector("#tela-jogo");
 const telaFim = document.querySelector("#tela-fim");
 const botaoComecar = document.querySelector("#botao-comecar");
+
+const textoNumeroPergunta = document.querySelector("#numero-pergunta");
+const textoTotalPerguntas = document.querySelector("#total-perguntas");
+const textoPontos = document.querySelector("#pontos");
+const barraProgresso = document.querySelector("#barra-progresso");
+const textoEnunciado = document.querySelector("#enunciado");
+const listaAlternativas = document.querySelector("#lista-alternativas");
+
+// ---------- Funções auxiliares ----------
+
+// Devolve uma cópia embaralhada do array (algoritmo de Fisher-Yates)
+function embaralhar(lista) {
+  const copia = [...lista];
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
+
+// Sorteia as perguntas da partida e embaralha as alternativas de cada uma
+function sortearPerguntas() {
+  const sorteadas = embaralhar(bancoDePerguntas).slice(0, TOTAL_DE_PERGUNTAS);
+  return sorteadas.map(function (pergunta) {
+    return { ...pergunta, alternativas: embaralhar(pergunta.alternativas) };
+  });
+}
 
 // ---------- Troca de telas ----------
 
@@ -121,8 +161,47 @@ function mostrarTela(telaVisivel) {
   }
 }
 
+// ---------- Partida ----------
+
 function comecarJogo() {
+  estado.perguntas = sortearPerguntas();
+  estado.indiceAtual = 0;
+  estado.pontos = 0;
+
+  textoTotalPerguntas.textContent = TOTAL_DE_PERGUNTAS;
+  barraProgresso.max = TOTAL_DE_PERGUNTAS;
+
   mostrarTela(telaJogo);
+  mostrarPergunta();
+}
+
+// Coloca na tela a pergunta atual e cria um botão para cada alternativa
+function mostrarPergunta() {
+  const pergunta = estado.perguntas[estado.indiceAtual];
+
+  textoNumeroPergunta.textContent = estado.indiceAtual + 1;
+  textoPontos.textContent = estado.pontos;
+  barraProgresso.value = estado.indiceAtual;
+  barraProgresso.textContent = `${estado.indiceAtual} de ${TOTAL_DE_PERGUNTAS}`;
+  textoEnunciado.textContent = pergunta.enunciado;
+
+  listaAlternativas.innerHTML = "";
+  pergunta.alternativas.forEach(function (alternativa, posicao) {
+    const item = document.createElement("li");
+    const botao = document.createElement("button");
+    const atalho = document.createElement("span");
+
+    botao.type = "button";
+    botao.className = "alternativa";
+    botao.dataset.alternativa = alternativa;
+
+    atalho.className = "atalho";
+    atalho.textContent = posicao + 1;
+
+    botao.append(atalho, alternativa);
+    item.append(botao);
+    listaAlternativas.append(item);
+  });
 }
 
 // ---------- Eventos ----------

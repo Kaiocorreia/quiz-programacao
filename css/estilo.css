@@ -168,3 +168,71 @@ button:focus-visible {
   outline: 3px solid var(--cor-foco);
   outline-offset: 3px;
 }
+
+/* ---------- Partida ---------- */
+
+.painel {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  font-family: var(--fonte-mono);
+  font-size: 0.9375rem;
+  color: var(--cor-texto-suave);
+}
+
+.painel p {
+  margin: 0;
+}
+
+.barra-progresso {
+  width: 100%;
+  height: 0.5rem;
+  margin: var(--esp-2) 0 var(--esp-4);
+  accent-color: var(--cor-destaque);
+}
+
+.enunciado {
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+.alternativas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-4);
+  padding: 0;
+  list-style: none;
+}
+
+.alternativa {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  width: 100%;
+  padding: var(--esp-3);
+  border: 2px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.alternativa:hover {
+  border-color: var(--cor-destaque);
+}
+
+.atalho {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  font-family: var(--fonte-mono);
+  font-size: 0.875rem;
+}
